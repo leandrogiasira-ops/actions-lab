@@ -1,0 +1,27 @@
+name: Yo confio en ti
+
+on:
+    pull_request:
+        branches: [master]
+    push:
+        branches: [master, feature/*]
+        paths-ignore:
+            - '.github/**'
+    workflow_dispatch:
+
+jobs:
+    example:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Show branch name
+              run: |
+                echo "Este es un ejemplo"
+    papilla:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Impresión de ejemplo
+              run: |
+                echo "A son de qué"
