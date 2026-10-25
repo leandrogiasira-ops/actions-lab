@@ -1,4 +1,4 @@
-name: CI básico
+name: nose
 
 on:
   push:
@@ -14,6 +14,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+      - name: Mostrar nombre de la rama
+        run: |
+          echo "Branch name: ${{ github.ref_name }}"
+
       - name: Obtener código
         uses: actions/checkout@v4
 
