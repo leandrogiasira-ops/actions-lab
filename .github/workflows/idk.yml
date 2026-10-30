@@ -7,7 +7,20 @@ on:
                 description: "Nombre de la aplicación"
                 required: true
                 default: "mi-app"
-                type: string
+                type: choice
+                options:
+                    - "mi-app"
+                    - "otra-app"
+            otro-nombre:
+                description: "Imprimir"
+                required: false
+                default: false
+                type: boolean
+            number:
+                description: "lo que gustes"
+                required: false
+                default: 0
+                type: number
 
 jobs:
     cualquiera:
@@ -19,4 +32,4 @@ jobs:
             - name: Show branch name
               run: |
                 echo "Nombre de la app: $APP_NAME"
-                
+
