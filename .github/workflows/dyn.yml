@@ -1,0 +1,27 @@
+name: Dynamic Workflow
+
+on:
+  workflow_dispatch:
+    
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      total: ${{ steps.sumar.outputs.resultado }}
+
+    steps:
+      - name: Sumar 2 números
+        id: sumar
+        run: |
+          num1=10
+          num2=5
+          total=$((num1 + num2))
+          echo "resultado=$total" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Usar output del job anterior
+        run: |
+          echo "El resultado del job build es: ${{ needs.build.outputs.total }}"
