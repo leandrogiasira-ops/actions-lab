@@ -28,4 +28,8 @@ jobs:
             - name: Imprimir el resultado
               run: |
                 echo "La suma es: ${{ steps.suma.outputs.result }}"
+            - name: Imprimir variable y secreto
+              run: |
+                echo "La variable de entorno es: ${{ vars.VARIABLE_ONE }}"
+                echo "El secreto es: ${{ secrets.SECRET_ONE }}"
 
