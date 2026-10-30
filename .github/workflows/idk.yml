@@ -1,0 +1,22 @@
+name: el que tu gustes
+
+on:
+    workflow_dispatch:
+        inputs:
+            app-name:
+                description: "Nombre de la aplicación"
+                required: true
+                default: "mi-app"
+                type: string
+
+jobs:
+    cualquiera:
+        runs-on: ubuntu-latest
+
+        env:
+            APP_NAME: ${{ github.event.inputs.app-name }}
+        steps:
+            - name: Show branch name
+              run: |
+                echo "Nombre de la app: $APP_NAME"
+                

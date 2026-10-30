@@ -1,4 +1,4 @@
-# GitHub Actions Course — Starter Kit
+# GitHub Actions Course — Starter Kit 
 
 Material base para laboratorios de un track de GitHub Actions. Está pensado para clonar este contenido a repositorios propios de GitHub.
 
