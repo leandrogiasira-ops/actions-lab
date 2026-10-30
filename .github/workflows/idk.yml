@@ -3,33 +3,29 @@ name: el que tu gustes
 on:
     workflow_dispatch:
         inputs:
-            app-name:
-                description: "Nombre de la aplicación"
+            numero_1:
+                description: "Primer número"
                 required: true
-                default: "mi-app"
-                type: choice
-                options:
-                    - "mi-app"
-                    - "otra-app"
-            otro-nombre:
-                description: "Imprimir"
-                required: false
-                default: false
-                type: boolean
-            number:
-                description: "lo que gustes"
-                required: false
-                default: 0
+                default: "0"
+                type: number
+            numero_2:
+                description: "Segundo número"
+                required: true
+                default: "0"
                 type: number
 
 jobs:
     cualquiera:
         runs-on: ubuntu-latest
 
-        env:
-            APP_NAME: ${{ github.event.inputs.app-name }}
         steps:
-            - name: Show branch name
+            - name: Sumar los dos números
+              id: suma
               run: |
-                echo "Nombre de la app: $APP_NAME"
+                resultado=$(( ${{ inputs.numero_1 }} + ${{ inputs.numero_2 }} ))
+                echo "result=$resultado" >> "$GITHUB_OUTPUT"
+
+            - name: Imprimir el resultado
+              run: |
+                echo "La suma es: ${{ steps.suma.outputs.result }}"
 
