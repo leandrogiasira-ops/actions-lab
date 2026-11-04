@@ -1,0 +1,13 @@
+name: cualquiera
+
+on:
+    schedule:
+        - cron: '1 * * * *'  # Ejecutar todos los días a medianoche
+
+jobs:
+    ejemplo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Mostrar mensaje
+              run: |
+                echo "Este es un ejemplo de workflow programado"
