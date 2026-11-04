@@ -1,0 +1,16 @@
+name: igualmente
+on: 
+    workflow_dispatch:
+
+jobs:
+    test: 
+     strategy:
+        matrix:
+            python-version: [3.12, 3.11, 3.10]
+            os: [ubuntu-latest, windows-latest]
+     runs-on: ${{ matrix.os }}
+     steps:
+        - name: random
+          run: |
+            echo "sistema operativo: ${{ matrix.os }}"
+            echo "versión de Python: ${{ matrix.python-version }}"
