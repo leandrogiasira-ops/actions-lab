@@ -2,7 +2,7 @@ name: cualquiera
 
 on:
     schedule:
-        - cron: '1 * * * *'  # Ejecutar todos los días a medianoche
+        - cron: '*/2 * * * *'  # Ejecutar todos los días a medianoche
 
 jobs:
     ejemplo:
