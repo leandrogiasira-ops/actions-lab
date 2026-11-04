@@ -9,6 +9,7 @@ jobs:
             - name: step 1
               run: |
                 echo "Este es un ejemplo de workflow con condicionales"
+                exit 1
     
     succes-job:
         needs: setup
@@ -28,4 +29,3 @@ jobs:
               run: |
                 echo "Este job se ejecuta si el job anterior falló"
 
-                
