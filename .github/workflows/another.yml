@@ -1,0 +1,55 @@
+name: conditionals
+on:
+  workflow_dispatch:
+
+jobs:
+    setup:
+        runs-on: ubuntu-latest
+        steps:
+            - name: step 1
+              run: |
+                echo "Este es un ejemplo de workflow con condicionales"
+    
+    succes-job:
+        needs: setup
+        runs-on: ubuntu-latest
+        if: ${{ success() }}
+        steps:
+            - name: step 2
+              run: |
+                echo "Este job se ejecuta si el job anterior tuvo éxito"
+
+    failure-job:
+        needs: setup
+        runs-on: ubuntu-latest
+        if: ${{ failure() }}
+        steps:
+            - name: step 3
+              run: |
+                echo "Este job se ejecuta si el job anterior falló"
+
+    always-job:
+        needs: setup
+        runs-on: ubuntu-latest
+        if: ${{ always() }}
+        steps:
+            - name: step 4
+              run: |
+                echo "Este job se ejecuta siempre, sin importar el resultado del job anterior"
+
+    cancel-job:
+        needs: setup
+        runs-on: ubuntu-latest
+        if: ${{ cancelled() }}
+        steps:
+            - name: step 5
+              run: |
+                echo "Este job se ejecuta si el job anterior fue cancelado"
+
+    branch-check:
+        runs-on: ubuntu-latest
+        if: ${{ github.ref == 'refs/heads/master' }}
+        steps:
+            - name: step 6
+              run: |
+                echo "Este job se ejecuta solo si la rama es master"
