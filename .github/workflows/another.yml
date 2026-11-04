@@ -9,8 +9,6 @@ jobs:
             - name: step 1
               run: |
                 echo "Este es un ejemplo de workflow con condicionales"
-                sleep 60
-                exit 1
     
     succes-job:
         needs: setup
@@ -47,3 +45,11 @@ jobs:
             - name: step 5
               run: |
                 echo "Este job se ejecuta si el job anterior fue cancelado"
+
+    branch-check:
+        runs-on: ubuntu-latest
+        if: ${{ github.ref == 'refs/heads/master' }}
+        steps:
+            - name: step 6
+              run: |
+                echo "Este job se ejecuta solo si la rama es master"
