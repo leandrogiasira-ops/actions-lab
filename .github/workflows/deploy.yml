@@ -1,0 +1,30 @@
+name: Deploy from workflow template
+
+on:
+  workflow_dispatch:
+    inputs:
+        environment:
+            description: 'Environment to deploy to'
+            required: true
+            default: 'dev'
+            type: choice
+            options:
+              - dev
+              - staging
+              - prod
+        version:
+            description: 'Version to deploy'
+            required: false
+            default: 'latest'
+            type: string
+
+jobs:
+    call-template:
+        uses: leandrogiasira-ops/tpl-workflows/.github/workflows/reusable_deploy.yml@master
+        with:
+            environment: ${{ inputs.environment }}
+            version: ${{ inputs.version }}
+            app_name: my-app
+        secrets:
+            DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+            SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
