@@ -1,4 +1,4 @@
-name: Consumer de composite action
+name: Consume composite action
 
 on:
   workflow_dispatch:
@@ -6,19 +6,26 @@ on:
 jobs:
   demo:
     runs-on: ubuntu-latest
+    env:
+      CI_SECRET: ${{ secrets.CI_SECRET }}
 
     steps:
       - name: Checkout del repositorio consumidor
         uses: actions/checkout@v4
 
       - name: Ejecutar composite action externo
-        id: composite
+        id: action-demo
         uses: leandrogiasira-ops/gh-composite-action-lab@master
         with:
+          project-name: "demo-service"
           python-version: "3.12"
-          security-check-command: "echo 'Validación de seguridad: OK'"
+          install-command: "python -m pip install --upgrade pip && pip install pytest"
+          environment: "dev"
+          api-endpoint: "https://api.demo.local"
+        env:
+          CI_SECRET: ${{ secrets.CI_SECRET }}
 
-      - name: Mostrar resultado
+      - name: Mostrar salida del action
         run: |
-          echo "Estado del action: ${{ steps.composite.outputs.status }}"
-          echo "Este paso lo ejecuta el repositorio consumidor"
+          echo "Estado final: ${{ steps.action-demo.outputs.action_status }}"
+          echo "Resumen: ${{ steps.action-demo.outputs.summary }}"
