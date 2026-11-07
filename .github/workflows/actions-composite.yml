@@ -1,0 +1,24 @@
+name: Consumer de composite action
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio consumidor
+        uses: actions/checkout@v4
+
+      - name: Ejecutar composite action externo
+        id: composite
+        uses: leandrogiasira-ops/gh-composite-action-lab@master
+        with:
+          python-version: "3.12"
+          security-check-command: "echo 'Validación de seguridad: OK'"
+
+      - name: Mostrar resultado
+        run: |
+          echo "Estado del action: ${{ steps.composite.outputs.status }}"
+          echo "Este paso lo ejecuta el repositorio consumidor"
