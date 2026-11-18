@@ -1,0 +1,20 @@
+name: Probando mi Acción JS
+
+on:
+  workflow_dispatch: # También permite ejecutarlo manualmente
+    inputs:
+      nombre-persona:
+        description: 'Nombre de la persona a saludar'
+        required: true
+        default: 'Mundo'
+
+jobs:
+  saludar-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ejecutar mi acción de saludo personalizada
+        # Aquí llamas a tu Acción del Repositorio 1
+        uses: leandrogiasira-ops/JavaScript-actions@master
+        with:
+          # Aquí le pasas el input que definiste
+          nombre-persona: ${{ github.event.inputs.nombre-persona }}
